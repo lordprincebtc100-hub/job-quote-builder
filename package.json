@@ -1,0 +1,12 @@
+{
+  "name": "job-quote-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Turn labour, materials and overhead costs into a minimum pre-tax quote that meets your target profit margin."
+}
