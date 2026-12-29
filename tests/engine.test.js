@@ -43,3 +43,7 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Gross margin calculation", () => {
+  assert.equal(calculate([25], [[1, 75]])[0], "100.00");
+});

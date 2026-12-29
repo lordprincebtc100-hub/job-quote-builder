@@ -1,10 +1,14 @@
 # Job Quote Builder
 
-## Project description
-
 Turn labour, materials and overhead costs into a minimum pre-tax quote that meets your target profit margin.
 
 The calculator treats your margin as a share of the selling price. Pin a quote and change the estimated hours to see how a longer job affects the price.
+
+## Gross margin calculation
+
+A cost of 75 needs a quote of 100 to achieve a 25% margin. Adding 25% to cost would produce only a 20% margin.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Related work: Supplier Bid Comparison](https://github.com/lordprincebtc100-hub/supplier-bid-comparison) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## How to use it
 
@@ -76,10 +80,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
