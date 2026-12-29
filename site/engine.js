@@ -49,7 +49,7 @@ function parse(value, [label, precision, min, max]) {
     );
   return Number(whole + fraction.padEnd(Number(precision), "0"));
 }
-export function calculate(inputs, entries) {
+export function quoteMetrics(inputs, entries) {
   if (!Array.isArray(entries) || entries.length < 1 || entries.length > 50)
     throw Error("Include 1 to 50 rows.");
   if (!Array.isArray(inputs) || inputs.length !== settings.length)
@@ -74,10 +74,40 @@ export function calculate(inputs, entries) {
   const quote = (BigInt(total) * 10000n + denominator - 1n) / denominator;
   if (quote > 1000000000000000n)
     throw Error("Quote exceeds supported range. Reduce the margin or cost.");
-  return [
-    money(Number(quote)),
-    "Minimum pre-tax quote",
-    lines,
-    "Costs " + money(total) + " · Gross profit " + money(Number(quote) - total),
-  ];
+  return {
+    costCents: total,
+    quoteCents: Number(quote),
+    targetMarginBps: goal,
+    report: [
+      money(Number(quote)),
+      "Minimum pre-tax quote",
+      lines,
+      "Costs " + money(total) + " · Gross profit " + money(Number(quote) - total),
+    ],
+  };
+}
+
+export function calculate(inputs, entries) {
+  return quoteMetrics(inputs, entries).report;
+}
+
+// Gross margin at a locked, pre-tax quote price after estimated cost changes.
+// Compare exact integers, before rounding the display to two decimal places.
+export function heldQuoteRisk(base, changed) {
+  const price = BigInt(base.quoteCents);
+  const cost = BigInt(changed.costCents);
+  const profit = price - cost;
+  const increase = Math.max(0, changed.quoteCents - base.quoteCents);
+  const summary = "At original quote " + money(base.quoteCents) +
+    " · Modeled gross profit " + money(Number(profit)) +
+    " · Increase needed for target " + money(increase);
+  if (price === 0n) return summary + " · Margin undefined at zero quote";
+  const scaled = profit * 10000n;
+  const magnitude = scaled < 0n ? -scaled : scaled;
+  const rounded = (magnitude * 2n + price) / (price * 2n);
+  const bps = scaled < 0n ? -rounded : rounded;
+  const below = scaled < price * BigInt(base.targetMarginBps);
+  return summary + " · Modeled margin " + decimal(Number(bps)) + "%" +
+    (below ? " (below target " : " (meets target ") +
+    decimal(base.targetMarginBps) + "%)";
 }

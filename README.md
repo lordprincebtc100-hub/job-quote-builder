@@ -2,11 +2,11 @@
 
 [Open calculator](https://job-quote-builder.humaneadage4096.chatgpt.site)
 
-**Scenario** · Unit costs rise 10% (rounded up to cents). The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+**Scenario** · Unit costs rise 10% (rounded up to cents). The comparison keeps all other inputs fixed and now reports the modeled profit and margin if the original minimum quote is honored, plus the price increase required to retain your target. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
 
 Turn labour, materials and overhead costs into a minimum pre-tax quote that meets your target profit margin.
 
-The calculator treats your margin as a share of the selling price. Pin a quote and change the estimated hours to see how a longer job affects the price.
+The calculator treats your margin as a share of the selling price. Pin a quote and change the estimated hours to see how a longer job affects the price. Before locking a quote, check the built-in cost rise scenario. A 75 cost at a 25% target gives a quote of 100. After a 10% unit-cost rise, cost is 82.50 and the modeled margin at the held quote is 17.50%, below target. Restoring 25% requires 110 (an increase of 10). It is a model, not a prediction of actual job profitability.
 
 ## Gross margin calculation
 

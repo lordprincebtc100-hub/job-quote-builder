@@ -1,4 +1,4 @@
-import { calculate } from "./engine.js";
+import { calculate, quoteMetrics, heldQuoteRisk } from "./engine.js";
 
 export const scenario = "Unit costs rise 10% (rounded up to cents)";
 
@@ -7,7 +7,11 @@ export function stress(settings, entries) {
   const options = settings.slice();
   const rows = entries.map(row => row.slice());
   for (const row of rows) row[1] = uplift(row[1], 100);
-  return calculate(options, rows);
+  const base = quoteMetrics(settings, entries);
+  const changed = quoteMetrics(options, rows);
+  const result = changed.report.slice();
+  result[3] += " · " + heldQuoteRisk(base, changed);
+  return result;
 }
 
 const format = "job-quote-builder/v1";

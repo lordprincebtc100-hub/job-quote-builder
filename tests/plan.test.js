@@ -20,3 +20,19 @@ test("reopen a plan containing pasted amounts with surrounding spaces", () => {
   const pasted = plan[1].map(row => row.map(value => " " + value + " "));
   assert.deepEqual(decode(encode(plan[0], pasted, plan[2])), plan);
 });
+
+test("held quote shows margin risk even if a higher price would meet target", () => {
+  const result = stress([25], [[1, 75]]);
+  assert.equal(result[0], "110.00");
+  assert.match(result[3], /At original quote 100.00 · Modeled gross profit 17.50 · Increase needed for target 10.00 · Modeled margin 17.50% \(below target 25.00%\)/);
+});
+
+test("margin risk includes below-cost jobs and undefined zero-price margin", () => {
+  assert.match(stress([0], [[1, 100]])[3], /Modeled gross profit -10.00.*Modeled margin -10.00% \(below target 0.00%\)/);
+  assert.match(stress([25], [[1, 0]])[3], /Margin undefined at zero quote/);
+});
+
+test("held quote can still meet target when rounding leaves sufficient margin", () => {
+  const result = stress([25], [[0.01, 1]]);
+  assert.match(result[3], /Modeled margin 50.00% \(meets target 25.00%\)/);
+});

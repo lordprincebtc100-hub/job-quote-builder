@@ -54,6 +54,15 @@ def check(browser, directory):
             page.click("#unpin")
             page.click("#add")
             page.locator("fieldset button").last.click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.click("#clear")
+            page.locator("#settings input").nth(0).fill("25")
+            page.locator("#entries input").nth(1).fill("1")
+            page.locator("#entries input").nth(2).fill("75")
+            page.click(".primary")
+            assert page.inner_text("#result strong") == "100.00"
+            assert "Minimum pre-tax quote · 110.00" in page.inner_text("#scenario")
+            assert "Modeled margin 17.50% (below target 25.00%)" in page.inner_text("#scenario")
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (directory, width)
         if width == 320 and os.getenv("AXE_JS"):
