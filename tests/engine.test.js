@@ -31,3 +31,15 @@ test("domain boundaries", () => {
   assert.throws(() => calculate([100], [[1, 1]]));
   assert.equal(calculate([30], [[1, 1]])[0], "1.43");
 });
+
+test("reject malformed shapes and preserve the original inputs", () => {
+  const copy = structuredClone(example);
+  assert.throws(() => calculate([], rows));
+  assert.throws(() => calculate(options, new Array(1)));
+  assert.throws(() => calculate(options, [[...rows[0], 1]]));
+  const invalid = structuredClone(rows);
+  invalid[0][0] = [invalid[0][0]];
+  assert.throws(() => calculate(options, invalid));
+  calculate(options, rows);
+  assert.deepEqual(example, copy);
+});
