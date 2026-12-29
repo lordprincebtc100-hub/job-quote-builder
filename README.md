@@ -1,5 +1,9 @@
 # Job Quote Builder
 
+[Open calculator](https://job-quote-builder.humaneadage4096.chatgpt.site)
+
+**Scenario** · Unit costs rise 10% (rounded up to cents). The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Turn labour, materials and overhead costs into a minimum pre-tax quote that meets your target profit margin.
 
 The calculator treats your margin as a share of the selling price. Pin a quote and change the estimated hours to see how a longer job affects the price.
